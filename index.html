@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bear Loga | Массажный кабинет в Челябинске</title>
     <style>
-        /* Базовые настройки */
         * {
             margin: 0;
             padding: 0;
@@ -16,8 +15,8 @@
             background-color: #f8f9fa;
             color: #333;
             line-height: 1.6;
-            /* Фоновый мишка справа */
-            background-image: url('https://i.ibb.co/3s6fXG5/bear.png'); /* Замените на вашу ссылку, если нужно */
+            /* Фоновый мишка справа (ссылка на вашу картинку) */
+            background-image: url('https://i.ibb.co/3s6fXG5/bear.png'); 
             background-repeat: no-repeat;
             background-position: right top;
             background-attachment: fixed;
@@ -29,11 +28,10 @@
             content: "";
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(248, 249, 250, 0.9);
+            background: rgba(248, 249, 250, 0.92); /* Чуть плотнее, чтобы мишка не мешал тексту */
             z-index: -1;
         }
 
-        /* Шапка */
         header {
             background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
             color: #fff;
@@ -53,7 +51,6 @@
             font-weight: 300;
         }
 
-        /* Контейнер */
         .container {
             max-width: 900px;
             margin: -30px auto 40px;
@@ -62,7 +59,6 @@
             z-index: 10;
         }
 
-        /* Карточки разделов */
         .section-card {
             background: #fff;
             margin-bottom: 25px;
@@ -94,7 +90,6 @@
             background-color: #111;
         }
 
-        /* Сетка для кнопок */
         .quick-links {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -124,7 +119,6 @@
             margin-bottom: 10px;
         }
 
-        /* Прайс-лист */
         .price-item {
             display: flex;
             justify-content: space-between;
@@ -151,7 +145,6 @@
             margin-left: 20px;
         }
 
-        /* Кнопки */
         .btn-group {
             display: flex;
             flex-direction: column;
@@ -193,7 +186,6 @@
             transform: scale(1.02);
         }
 
-        /* Контакты */
         .contact-info {
             text-align: center;
             font-size: 1.1rem;
@@ -210,7 +202,6 @@
             border-bottom-style: solid;
         }
 
-        /* Подвал */
         footer {
             text-align: center;
             padding: 40px 20px;
@@ -236,7 +227,6 @@
 
     <div class="container">
 
-        <!-- Блок быстрых ссылок -->
         <div class="quick-links">
             <a href="#price" class="link-card">
                 <span class="icon">💰</span>
@@ -250,19 +240,18 @@
                 <span class="icon">🎁</span>
                 Скидка за друга
             </a>
-            <a href="https://vk.ru/bear_loga174" target="_blank" class="link-card">
+            <!-- Обновил ссылку на правила посещения -->
+            <a href="https://vk.ru/topic-223729888_52565727" target="_blank" class="link-card">
                 <span class="icon">📜</span>
                 Правила посещения
             </a>
         </div>
 
-        <!-- Секция: О нас -->
         <div class="section-card">
             <h2>О нас</h2>
             <p style="text-align: center; font-size: 1.1rem;">Привет! Мы — команда профессиональных мастеров массажа в Челябинске. Наша цель — помочь вам снять напряжение, избавиться от болей и восстановить силы.</p>
         </div>
 
-        <!-- Секция: Акции -->
         <div class="section-card">
             <h2>🎁 Акции и спецпредложения</h2>
             <div style="text-align: center;">
@@ -271,10 +260,9 @@
             </div>
         </div>
 
-        <!-- Секция: Прайс-лист -->
         <div class="section-card" id="price">
             <h2>Прайс-лист</h2>
-            <!-- ... (тут ваши price-item, я их не менял) ... -->
+            
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж классический</div>
@@ -368,7 +356,6 @@
             </div>
         </div>
 
-        <!-- Секция: Записаться -->
         <div class="section-card">
             <h2>Записаться</h2>
             <div class="btn-group">
@@ -381,7 +368,6 @@
             </div>
         </div>
 
-        <!-- Секция: Контакты -->
         <div class="section-card">
             <h2>Контакты</h2>
             <p class="contact-info">📍 Адрес: Комсомольский проспект, 118а</p>
