@@ -16,6 +16,21 @@
             background-color: #f8f9fa;
             color: #333;
             line-height: 1.6;
+            /* Фоновый мишка справа */
+            background-image: url('https://i.ibb.co/3s6fXG5/bear.png'); /* Замените на вашу ссылку, если нужно */
+            background-repeat: no-repeat;
+            background-position: right top;
+            background-attachment: fixed;
+            background-size: 300px;
+        }
+
+        /* Затемнение фона, чтобы текст читался */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(248, 249, 250, 0.9);
+            z-index: -1;
         }
 
         /* Шапка */
@@ -41,7 +56,7 @@
         /* Контейнер */
         .container {
             max-width: 900px;
-            margin: -30px auto 40px; /* Поднимаем контент над шапкой */
+            margin: -30px auto 40px;
             padding: 0 20px;
             position: relative;
             z-index: 10;
@@ -79,7 +94,7 @@
             background-color: #111;
         }
 
-        /* Сетка для кнопок быстрых ссылок */
+        /* Сетка для кнопок */
         .quick-links {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -136,7 +151,7 @@
             margin-left: 20px;
         }
 
-        /* Кнопки записи */
+        /* Кнопки */
         .btn-group {
             display: flex;
             flex-direction: column;
@@ -152,7 +167,7 @@
             text-align: center;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 50px; /* Округлые кнопки */
+            border-radius: 50px;
             transition: all 0.3s;
             font-size: 1.1rem;
             text-transform: uppercase;
@@ -205,16 +220,10 @@
             border-top: 1px solid #eee;
         }
 
-        /* Мобильная адаптация */
         @media (max-width: 600px) {
             header h1 { font-size: 2.2rem; }
-            .price-item {
-                flex-direction: column;
-            }
-            .price-cost {
-                margin-left: 0;
-                margin-top: 5px;
-            }
+            .price-item { flex-direction: column; }
+            .price-cost { margin-left: 0; margin-top: 5px; }
         }
     </style>
 </head>
@@ -227,7 +236,7 @@
 
     <div class="container">
 
-        <!-- Блок быстрых ссылок (взято из меню ВК) -->
+        <!-- Блок быстрых ссылок -->
         <div class="quick-links">
             <a href="#price" class="link-card">
                 <span class="icon">💰</span>
@@ -237,8 +246,8 @@
                 <span class="icon">⭐</span>
                 Отзывы
             </a>
-            <a href="https://vk.ru/bear_loga174" target="_blank" class="link-card">
-                <span class="icon">🐻</span>
+            <a href="https://vk.ru/topic-223729888_52867645" target="_blank" class="link-card">
+                <span class="icon">🎁</span>
                 Скидка за друга
             </a>
             <a href="https://vk.ru/bear_loga174" target="_blank" class="link-card">
@@ -250,7 +259,7 @@
         <!-- Секция: О нас -->
         <div class="section-card">
             <h2>О нас</h2>
-            <p style="text-align: center; font-size: 1.1rem;">Привет! Мы — команда профессиональных мастеров массажа в Челябинске. Наша цель — помочь вам снять напряжение, избавиться от болей и восстановить силы. У нас работают опытные специалисты, которые найдут подход к каждому.</p>
+            <p style="text-align: center; font-size: 1.1rem;">Привет! Мы — команда профессиональных мастеров массажа в Челябинске. Наша цель — помочь вам снять напряжение, избавиться от болей и восстановить силы.</p>
         </div>
 
         <!-- Секция: Акции -->
@@ -258,14 +267,14 @@
             <h2>🎁 Акции и спецпредложения</h2>
             <div style="text-align: center;">
                 <p style="font-size: 1.1rem; margin-bottom: 15px;"><strong>Студенческая среда!</strong> Каждую среду скидка 25% на любой массаж по студенческому билету.</p>
-                <p style="font-size: 1.1rem;"><strong>Приведи друга!</strong> Приходите вдвоем — второй сеанс со скидкой 20%. Подробности в группе ВК.</p>
+                <p style="font-size: 1.1rem;"><strong>Приведи друга!</strong> Приходите вдвоем — второй сеанс со скидкой 20%.</p>
             </div>
         </div>
 
         <!-- Секция: Прайс-лист -->
         <div class="section-card" id="price">
             <h2>Прайс-лист</h2>
-            
+            <!-- ... (тут ваши price-item, я их не менял) ... -->
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж классический</div>
