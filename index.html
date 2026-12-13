@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bear Loga | Массажный кабинет в Челябинске</title>
     <style>
+        /* Базовые настройки */
         * {
             margin: 0;
             padding: 0;
@@ -12,47 +13,107 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background-color: #f4f4f4;
+            background-color: #f8f9fa;
             color: #333;
             line-height: 1.6;
         }
+
+        /* Шапка */
         header {
-            background-color: #111;
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
             color: #fff;
-            padding: 40px 20px;
+            padding: 60px 20px;
             text-align: center;
+            border-bottom: 5px solid #e0e0e0;
         }
         header h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 10px;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
         header p {
-            color: #bbb;
-            font-size: 1.2rem;
+            color: #ddd;
+            font-size: 1.3rem;
+            font-weight: 300;
         }
+
+        /* Контейнер */
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
+            max-width: 900px;
+            margin: -30px auto 40px; /* Поднимаем контент над шапкой */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
         }
-        section {
+
+        /* Карточки разделов */
+        .section-card {
             background: #fff;
-            margin: 20px 0;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
         }
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+
         h2 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             color: #111;
-            font-size: 1.8rem;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
         }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #111;
+        }
+
+        /* Сетка для кнопок быстрых ссылок */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .link-card {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #111;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        .link-card:hover {
+            background: #fff;
+            border-color: #111;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .link-card .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Прайс-лист */
         .price-item {
             display: flex;
             justify-content: space-between;
-            border-bottom: 1px dashed #ccc;
+            border-bottom: 1px solid #eee;
             padding: 15px 0;
         }
         .price-item:last-child {
@@ -60,44 +121,52 @@
         }
         .price-name {
             font-weight: 600;
+            font-size: 1.1rem;
         }
         .price-details {
-            color: #666;
+            color: #888;
             font-size: 0.9rem;
             margin-top: 5px;
         }
         .price-cost {
             font-weight: bold;
             color: #111;
+            font-size: 1.2rem;
             white-space: nowrap;
             margin-left: 20px;
         }
+
+        /* Кнопки записи */
         .btn-group {
             display: flex;
             flex-direction: column;
             gap: 15px;
             align-items: center;
+            margin-top: 20px;
         }
         .btn {
             display: inline-block;
             width: 100%;
-            max-width: 300px;
-            padding: 15px 20px;
+            max-width: 350px;
+            padding: 18px 25px;
             text-align: center;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 8px;
-            transition: 0.3s;
+            border-radius: 50px; /* Округлые кнопки */
+            transition: all 0.3s;
             font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .btn-primary {
             background-color: #111;
             color: #fff;
             border: 2px solid #111;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
         .btn-primary:hover {
-            background-color: #fff;
-            color: #111;
+            background-color: #333;
+            transform: scale(1.02);
         }
         .btn-secondary {
             background-color: #fff;
@@ -105,36 +174,46 @@
             border: 2px solid #111;
         }
         .btn-secondary:hover {
-            background-color: #111;
-            color: #fff;
+            background-color: #f0f0f0;
+            transform: scale(1.02);
         }
-        .info-text {
+
+        /* Контакты */
+        .contact-info {
             text-align: center;
             font-size: 1.1rem;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
-        .info-text a {
+        .contact-info a {
             color: #111;
             font-weight: bold;
             text-decoration: none;
+            border-bottom: 1px dashed #111;
         }
-        .info-text a:hover {
-            text-decoration: underline;
+        .contact-info a:hover {
+            color: #555;
+            border-bottom-style: solid;
         }
+
+        /* Подвал */
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 40px 20px;
             color: #777;
             font-size: 0.9rem;
+            background: #fff;
+            border-top: 1px solid #eee;
         }
+
+        /* Мобильная адаптация */
         @media (max-width: 600px) {
+            header h1 { font-size: 2.2rem; }
             .price-item {
                 flex-direction: column;
             }
             .price-cost {
                 margin-left: 0;
-                margin-top: 10px;
-                color: #444;
+                margin-top: 5px;
             }
         }
     </style>
@@ -148,12 +227,43 @@
 
     <div class="container">
 
-        <section>
-            <h2>О нас</h2>
-            <p>Привет! Мы — команда профессиональных мастеров массажа в Челябинске. Наша цель — помочь вам снять напряжение, избавиться от болей и восстановить силы.</p>
-        </section>
+        <!-- Блок быстрых ссылок (взято из меню ВК) -->
+        <div class="quick-links">
+            <a href="#price" class="link-card">
+                <span class="icon">💰</span>
+                Прайс-лист
+            </a>
+            <a href="https://vk.ru/reviews-223729888" target="_blank" class="link-card">
+                <span class="icon">⭐</span>
+                Отзывы
+            </a>
+            <a href="https://vk.ru/bear_loga174" target="_blank" class="link-card">
+                <span class="icon">🐻</span>
+                Скидка за друга
+            </a>
+            <a href="https://vk.ru/bear_loga174" target="_blank" class="link-card">
+                <span class="icon">📜</span>
+                Правила посещения
+            </a>
+        </div>
 
-        <section>
+        <!-- Секция: О нас -->
+        <div class="section-card">
+            <h2>О нас</h2>
+            <p style="text-align: center; font-size: 1.1rem;">Привет! Мы — команда профессиональных мастеров массажа в Челябинске. Наша цель — помочь вам снять напряжение, избавиться от болей и восстановить силы. У нас работают опытные специалисты, которые найдут подход к каждому.</p>
+        </div>
+
+        <!-- Секция: Акции -->
+        <div class="section-card">
+            <h2>🎁 Акции и спецпредложения</h2>
+            <div style="text-align: center;">
+                <p style="font-size: 1.1rem; margin-bottom: 15px;"><strong>Студенческая среда!</strong> Каждую среду скидка 25% на любой массаж по студенческому билету.</p>
+                <p style="font-size: 1.1rem;"><strong>Приведи друга!</strong> Приходите вдвоем — второй сеанс со скидкой 20%. Подробности в группе ВК.</p>
+            </div>
+        </div>
+
+        <!-- Секция: Прайс-лист -->
+        <div class="section-card" id="price">
             <h2>Прайс-лист</h2>
             
             <div class="price-item">
@@ -163,7 +273,6 @@
                 </div>
                 <div class="price-cost">1050 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж расслабляющий зеркальный</div>
@@ -171,7 +280,6 @@
                 </div>
                 <div class="price-cost">850 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж расслабляющий местный</div>
@@ -179,7 +287,6 @@
                 </div>
                 <div class="price-cost">950 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж вибрационный</div>
@@ -187,7 +294,6 @@
                 </div>
                 <div class="price-cost">600 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж смешанный</div>
@@ -195,7 +301,6 @@
                 </div>
                 <div class="price-cost">1150 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Смешанный - Блейд</div>
@@ -203,7 +308,6 @@
                 </div>
                 <div class="price-cost">1300 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж точечный</div>
@@ -211,7 +315,6 @@
                 </div>
                 <div class="price-cost">1300 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Холистический массаж</div>
@@ -219,7 +322,6 @@
                 </div>
                 <div class="price-cost">1400 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж гуаша</div>
@@ -227,7 +329,6 @@
                 </div>
                 <div class="price-cost">850 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Массаж отдельной части тела</div>
@@ -235,7 +336,6 @@
                 </div>
                 <div class="price-cost">750 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Пробник</div>
@@ -243,7 +343,6 @@
                 </div>
                 <div class="price-cost">650 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Повторная диагностика</div>
@@ -251,7 +350,6 @@
                 </div>
                 <div class="price-cost">750 ₽</div>
             </div>
-
             <div class="price-item">
                 <div>
                     <div class="price-name">Тейпирование</div>
@@ -259,26 +357,28 @@
                 </div>
                 <div class="price-cost">150 ₽ / кв.см</div>
             </div>
-        </section>
+        </div>
 
-        <section>
+        <!-- Секция: Записаться -->
+        <div class="section-card">
             <h2>Записаться</h2>
             <div class="btn-group">
                 <a href="https://dikidi.net/1658028?p=0.pi" target="_blank" class="btn btn-primary">
-                    📅 Записаться онлайн (Dikidi)
+                    📅 Записаться онлайн
                 </a>
                 <a href="https://vk.com/bear_loga174" target="_blank" class="btn btn-secondary">
                     💬 Написать в ВКонтакте
                 </a>
             </div>
-        </section>
+        </div>
 
-        <section>
+        <!-- Секция: Контакты -->
+        <div class="section-card">
             <h2>Контакты</h2>
-            <p class="info-text">📍 Адрес: Комсомольский проспект, 118а</p>
-            <p class="info-text">📞 Телефон: <a href="tel:+79320199953">+7 (932) 019-99-53</a></p>
-            <p class="info-text">✈️ Telegram: <a href="https://t.me/Bear_Loga74" target="_blank">@Bear_Loga74</a></p>
-        </section>
+            <p class="contact-info">📍 Адрес: Комсомольский проспект, 118а</p>
+            <p class="contact-info">📞 Телефон: <a href="tel:+79320199953">+7 (932) 019-99-53</a></p>
+            <p class="contact-info">✈️ Telegram: <a href="https://t.me/Bear_Loga74" target="_blank">@Bear_Loga74</a></p>
+        </div>
 
     </div>
 
